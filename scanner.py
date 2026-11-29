@@ -248,6 +248,181 @@ def fetch_yahoo_history(
 
 
 # ==========================================================
+# EGX Close File (اختياري - يرجع على Yahoo عند أي مشكلة)
+# ==========================================================
+# ملف إغلاق يومي في ريبو خاص (egx-closes). لو الملف مش متاح أو السهم
+# مش موجود فيه أو فيه أي خطأ، البوت يكمل على Yahoo زي ما هو.
+# القراءة بتحتاج Secret/Env اسمه EGX_CLOSES_TOKEN (Contents: read فقط).
+
+import os
+import io
+import csv
+import threading
+
+EGX_CLOSES_REPO = "mohamedmoustafam87-cmyk/egx-closes"
+EGX_CLOSES_DIR = "closes"
+EGX_CLOSES_CACHE_SECONDS = 300
+EGX_CLOSES_MAX_MOVE = 0.30
+
+_egx_closes_lock = threading.Lock()
+_egx_closes_state = {"time": 0.0, "date": None, "rows": {}}
+
+
+def _load_egx_closes():
+    """بيرجع (date_str, {symbol: row}) من أحدث ملف، أو (None, {})."""
+
+    token = os.environ.get("EGX_CLOSES_TOKEN", "").strip()
+
+    if not token:
+        return None, {}
+
+    with _egx_closes_lock:
+
+        age = time.time() - _egx_closes_state["time"]
+
+        if _egx_closes_state["time"] and age < EGX_CLOSES_CACHE_SECONDS:
+            return _egx_closes_state["date"], _egx_closes_state["rows"]
+
+        date_str, rows = None, {}
+
+        try:
+            base = (
+                "https://api.github.com/repos/"
+                + EGX_CLOSES_REPO
+                + "/contents/"
+                + EGX_CLOSES_DIR
+            )
+
+            headers = {
+                "Authorization": "Bearer " + token,
+                "User-Agent": "legend-mo",
+            }
+
+            listing = requests.get(
+                base,
+                headers=headers,
+                timeout=REQUEST_TIMEOUT
+            )
+
+            if listing.status_code == 200:
+
+                names = sorted(
+                    item["name"]
+                    for item in listing.json()
+                    if str(item.get("name", "")).endswith(".csv")
+                )
+
+                if names:
+
+                    raw_headers = dict(headers)
+                    raw_headers["Accept"] = "application/vnd.github.raw"
+
+                    response = requests.get(
+                        base + "/" + names[-1],
+                        headers=raw_headers,
+                        timeout=REQUEST_TIMEOUT
+                    )
+
+                    if response.status_code == 200:
+
+                        reader = csv.DictReader(
+                            io.StringIO(response.text)
+                        )
+
+                        for row in reader:
+                            rows[str(row["symbol"]).strip().upper()] = row
+
+                        if rows:
+                            date_str = names[-1][:-4]
+
+            else:
+                print(f"⚠️ EGX closes: status={listing.status_code}")
+
+        except Exception as e:
+            print(f"⚠️ EGX closes unavailable: {e}")
+            date_str, rows = None, {}
+
+        _egx_closes_state["time"] = time.time()
+        _egx_closes_state["date"] = date_str
+        _egx_closes_state["rows"] = rows
+
+        return date_str, rows
+
+
+def apply_egx_close(df, symbol):
+    """
+    لو فيه إغلاق أحدث من آخر شمعة Yahoo، بيضيفه كآخر صف.
+    بيرجع (df, label) و label = None لو ما اتغيرش حاجة.
+    أي مشكلة = بيرجع df الأصلي زي ما هو.
+    """
+
+    try:
+
+        date_str, rows = _load_egx_closes()
+
+        if not date_str or not rows:
+            return df, None
+
+        key = clean_symbol(symbol).upper()
+        row = rows.get(key)
+
+        if row is None:
+            return df, None
+
+        file_date = pd.Timestamp(date_str).normalize()
+
+        # لازم يكون أحدث من آخر يوم عند Yahoo، وماينفعش يكون في المستقبل
+        if file_date <= df.index[-1].normalize():
+            return df, None
+
+        if file_date > pd.Timestamp.now(tz="Africa/Cairo").tz_localize(None).normalize():
+            return df, None
+
+        values = {}
+
+        for column, field in [
+            ("Open", "open"),
+            ("High", "high"),
+            ("Low", "low"),
+            ("Close", "close"),
+            ("Volume", "volume"),
+        ]:
+            value = safe_float(row.get(field))
+
+            if value is None or value < 0:
+                return df, None
+
+            values[column] = value
+
+        last_close = safe_float(df["Close"].iloc[-1])
+
+        if (
+            values["Close"] <= 0
+            or last_close is None
+            or last_close <= 0
+            or abs(values["Close"] / last_close - 1) > EGX_CLOSES_MAX_MOVE
+            or values["High"] < values["Low"]
+        ):
+            return df, None
+
+        new_row = pd.DataFrame(
+            [values],
+            index=pd.DatetimeIndex([file_date], name="Date")
+        )
+
+        merged = pd.concat([df, new_row])
+        merged = merged[~merged.index.duplicated(keep="last")]
+        merged.sort_index(inplace=True)
+
+        return merged, f"إغلاق البورصة بتاريخ {date_str}"
+
+    except Exception as e:
+
+        print(f"⚠️ EGX close skipped for {symbol}: {e}")
+        return df, None
+
+
+# ==========================================================
 # Stock Data (Yahoo History Only)
 # ==========================================================
 
@@ -269,6 +444,9 @@ def get_stock_data(symbol, legacy_prices=None):
     if df is None or df.empty:
         return None, "No Data"
 
+    # إغلاق البورصة (لو متاح وأحدث من Yahoo) - وإلا Yahoo زي ما هو
+    df, egx_label = apply_egx_close(df, symbol)
+
     historical_close = safe_float(
         df["Close"].iloc[-1]
     )
@@ -288,6 +466,10 @@ def get_stock_data(symbol, legacy_prices=None):
     price_source = "Yahoo Last Close"
     is_realtime = False
     data_source = "Yahoo Finance (إغلاق سابق)"
+
+    if egx_label:
+        price_source = "EGX Close File"
+        data_source = egx_label
 
     # ------------------------------------------------------
     # Metadata
