@@ -38,6 +38,7 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
           GH_TOKEN: ${{ github.token }}
+          EGX_CLOSES_TOKEN: ${{ secrets.EGX_CLOSES_TOKEN }}
         run: python scheduled_delivery.py
       - name: Send user-requested original report once
         if: github.event_name != 'schedule'
@@ -45,4 +46,5 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
           GH_TOKEN: ${{ github.token }}
+          EGX_CLOSES_TOKEN: ${{ secrets.EGX_CLOSES_TOKEN }}
         run: python original_report_delivery.py
