@@ -1,9 +1,9 @@
 {
-  "request": "owner-manual-2026-11-28T23:42-Cairo",
+  "request": "owner-manual-2026-11-29T10:31-Cairo",
   "source": "Yahoo Finance",
-  "baseline": "fcc13e149f2923ee0db9295a6af7e1ef7f9b01c3",
-  "requested_at": "2026-11-28T23:42:00+02:00",
+  "baseline": "dac8832ad2b550cfc143848b5a4cc53d6e33793d",
+  "requested_at": "2026-11-29T10:31:00+02:00",
   "channel": "WhatsApp",
   "attempt": 1,
-  "note": "User approved one manual report on Nov 27 11:06; held until the GitHub token was renewed Nov 28 23:42"
+  "note": "Owner approved sending the 10:30 slot himself on Nov 29; sent because no scheduled run delivered it"
 }
