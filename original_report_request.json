@@ -1,9 +1,9 @@
 {
-  "request": "owner-manual-2026-11-29T10:31-Cairo",
+  "request": "owner-manual-2026-11-29T12:31-Cairo",
   "source": "Yahoo Finance",
-  "baseline": "dac8832ad2b550cfc143848b5a4cc53d6e33793d",
-  "requested_at": "2026-11-29T10:31:00+02:00",
+  "baseline": "24c533a65f473aa228179098db95d7254c0f6d6c",
+  "requested_at": "2026-11-29T12:31:00+02:00",
   "channel": "WhatsApp",
   "attempt": 1,
-  "note": "Owner approved sending the 10:30 slot himself on Nov 29; sent because no scheduled run delivered it"
+  "note": "Owner approved sending the 12:30 slot himself on Nov 29; sent because no scheduled run delivered it"
 }
