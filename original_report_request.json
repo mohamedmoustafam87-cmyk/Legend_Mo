@@ -1,9 +1,9 @@
 {
-  "request": "owner-manual-2026-11-29T21:50-Cairo",
+  "request": "owner-manual-2026-11-29T21:56-Cairo",
   "source": "Yahoo Finance + EGX closes",
-  "baseline": "18ff326f7e3aa3139326d73047bf5723e619e442",
-  "requested_at": "2026-11-29T21:50:00+02:00",
+  "baseline": "5f937108872ea76f8028eb7ba0e6e2e5c2fd7b23",
+  "requested_at": "2026-11-29T21:56:00+02:00",
   "channel": "WhatsApp",
   "attempt": 1,
-  "note": "Owner asked for the Telegram report on Nov 29 21:50"
+  "note": "Owner asked to retry after refreshing EGX_CLOSES_TOKEN, Nov 29 21:56"
 }
