@@ -1,9 +1,9 @@
 {
-  "request": "owner-manual-2026-11-30T15:07-Cairo",
+  "request": "owner-manual-egx-close-2026-11-30T16:44-Cairo",
   "source": "Yahoo Finance + EGX closes",
-  "baseline": "12c789341247db34fed6b63206d44f1d0c936422",
-  "requested_at": "2026-11-30T15:07:00+02:00",
+  "baseline": "d5c0cb77a8f40866ac0117b4decd14e76a4f7eb0",
+  "requested_at": "2026-11-30T16:44:06+02:00",
   "channel": "WhatsApp",
   "attempt": 1,
-  "note": "Owner approved manual send when auto-run misses a slot, Nov 30 10:38"
+  "note": "Manual report with uploaded 2026-11-30 closes; request identity change approved at 16:44 Cairo"
 }
