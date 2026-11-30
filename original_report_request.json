@@ -1,9 +1,9 @@
 {
-  "request": "owner-manual-2026-11-29T21:56-Cairo",
+  "request": "owner-manual-2026-11-30T10:39-Cairo",
   "source": "Yahoo Finance + EGX closes",
-  "baseline": "5f937108872ea76f8028eb7ba0e6e2e5c2fd7b23",
-  "requested_at": "2026-11-29T21:56:00+02:00",
+  "baseline": "2043a72bf79fca4334824adee49103bcccf920f0",
+  "requested_at": "2026-11-30T10:39:00+02:00",
   "channel": "WhatsApp",
   "attempt": 1,
-  "note": "Owner asked to retry after refreshing EGX_CLOSES_TOKEN, Nov 29 21:56"
+  "note": "Owner approved manual send when auto-run misses a slot, Nov 30 10:38"
 }
