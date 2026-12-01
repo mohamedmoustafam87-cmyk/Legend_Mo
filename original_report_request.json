@@ -1,9 +1,9 @@
 {
-  "request": "owner-manual-2026-12-01T14:43-Cairo",
+  "request": "owner-manual-2026-12-01T14:47-Cairo",
   "source": "Yahoo Finance + EGX closes",
-  "baseline": "05d32e446a84fdf09ee8c5387286058f2c9f1d8d",
-  "requested_at": "2026-12-01T14:43:00+02:00",
+  "baseline": "ed299f1f4e71e872af0faf9bcb654dd22caa5ada",
+  "requested_at": "2026-12-01T14:47:00+02:00",
   "channel": "WhatsApp",
   "attempt": 1,
-  "note": "Missed 14:30 slot (no scheduled run on Dec 1); standing approval Nov 27/Nov 29/Nov 30, reconfirmed via Main Dec 1 09:48"
+  "note": "14:30 slot retry: previous push run 46648976179 stopped in journal load (URLError) before any Telegram call, journal has no entry for it, so nothing was sent. Standing approval Nov 27/Nov 29/Nov 30, reconfirmed via Main Dec 1 09:48"
 }
