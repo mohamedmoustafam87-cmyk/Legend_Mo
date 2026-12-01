@@ -1,9 +1,9 @@
 {
-  "request": "owner-manual-2026-12-01T22:03-Cairo",
+  "request": "owner-manual-2026-12-01T22:12-Cairo",
   "source": "Yahoo Finance + EGX closes",
-  "baseline": "e77298a46e648dcbc8bfa28972bc4f0d7caf1060",
-  "requested_at": "2026-12-01T22:03:00+02:00",
+  "baseline": "6fdc840382a93e9bd26a13268105d42fa12ccde0",
+  "requested_at": "2026-12-01T22:12:00+02:00",
   "channel": "WhatsApp",
   "attempt": 1,
-  "note": "Verification send after EGX_CLOSES_TOKEN replaced and Dec 1 closes file pushed; approved by owner Dec 1 21:54 via Main"
+  "note": "Verification send after portfolio price-only fallback for KORA/GTWL; owner approved the code change Dec 1 22:09 via Main"
 }

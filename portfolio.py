@@ -18,6 +18,58 @@ MY_PORTFOLIO = {
     "EXPA": {"shares": 264, "buy_price": 15.849},
 }
 
+
+def _price_only_result(ticker, info):
+    """
+    بديل للأسهم اللي Yahoo مالهاش بيانات (زي KORA و GTWL): بياخد آخر سعر
+    إغلاق من ملف egx-closes ويحسب المكسب/الخسارة بس. أي مشكلة = None
+    والبوت يكمل زي الأول (السهم بيتخطى).
+    """
+    try:
+        from scanner import _load_egx_closes, safe_float
+
+        date_str, rows = _load_egx_closes()
+
+        if not date_str or not rows:
+            return None
+
+        row = rows.get(str(ticker).strip().upper())
+
+        if row is None:
+            return None
+
+        file_date = pd.Timestamp(date_str).normalize()
+        today = pd.Timestamp.now(tz="Africa/Cairo").tz_localize(None).normalize()
+
+        # الملف لازم يكون حديث (آخر 7 أيام) وماينفعش يكون في المستقبل
+        if file_date > today or (today - file_date).days > 7:
+            return None
+
+        close_price = safe_float(row.get("close"))
+
+        if close_price is None or close_price <= 0:
+            return None
+
+        shares = info["shares"]
+        buy_price = info["buy_price"]
+
+        return {
+            "ticker": ticker,
+            "shares": shares,
+            "buy_price": buy_price,
+            "price": round(close_price, 2),
+            "pnl_egp": round((close_price - buy_price) * shares, 2),
+            "pnl_pct": round(((close_price - buy_price) / buy_price) * 100, 2),
+            "current_value": round(close_price * shares, 2),
+            "advice": "احتفاظ ومراقبة 🟡",
+            "reason": f"سعر إغلاق البورصة بتاريخ {date_str} فقط (مفيش تاريخ كافي للتحليل الفني).",
+        }
+
+    except Exception as e:
+        print(f"⚠️ سعر الملف غير متاح للسهم {ticker}: {e}")
+        return None
+
+
 def analyze_user_portfolio():
     """
     فحص وتحليل أسهم محفظة المستخدم الجديدة بناءً على أحدث إغلاق مسجل وإعطاء نصيحة ذكية.
@@ -30,7 +82,13 @@ def analyze_user_portfolio():
             df, data_source = get_stock_data(symbol_full)
 
             if df is None or df.empty:
-                print(f"⚠️ تحذير: لم يتم جلب بيانات كافية للسهم {ticker}")
+                # مفيش تاريخ من Yahoo: لو السهم في ملف إغلاق البورصة،
+                # نعرض السعر والمكسب/الخسارة بس (من غير مؤشرات).
+                fallback = _price_only_result(ticker, info)
+                if fallback is not None:
+                    portfolio_results.append(fallback)
+                else:
+                    print(f"⚠️ تحذير: لم يتم جلب بيانات كافية للسهم {ticker}")
                 continue
 
             # حساب المؤشرات الفنية - كانت مفقودة قبل كده، وده كان بيخلي
