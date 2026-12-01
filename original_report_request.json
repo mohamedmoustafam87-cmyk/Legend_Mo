@@ -1,9 +1,9 @@
 {
-  "request": "owner-manual-2026-12-01T12:43-Cairo",
+  "request": "owner-manual-2026-12-01T14:43-Cairo",
   "source": "Yahoo Finance + EGX closes",
-  "baseline": "3e906098a82467c8c63d781a3997f654f90a3e6e",
-  "requested_at": "2026-12-01T12:43:00+02:00",
+  "baseline": "05d32e446a84fdf09ee8c5387286058f2c9f1d8d",
+  "requested_at": "2026-12-01T14:43:00+02:00",
   "channel": "WhatsApp",
   "attempt": 1,
-  "note": "Missed 12:30 slot (no scheduled run on Dec 1); standing approval Nov 27/Nov 29/Nov 30, reconfirmed via Main Dec 1 09:48"
+  "note": "Missed 14:30 slot (no scheduled run on Dec 1); standing approval Nov 27/Nov 29/Nov 30, reconfirmed via Main Dec 1 09:48"
 }
