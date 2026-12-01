@@ -1,9 +1,9 @@
 {
-  "request": "owner-manual-2026-12-01T20:57-Cairo",
+  "request": "owner-manual-2026-12-01T22:03-Cairo",
   "source": "Yahoo Finance + EGX closes",
-  "baseline": "f2d418f10f55dfc8c5b14e47d51c99bb4b4b5a6b",
-  "requested_at": "2026-12-01T20:57:00+02:00",
+  "baseline": "e77298a46e648dcbc8bfa28972bc4f0d7caf1060",
+  "requested_at": "2026-12-01T22:03:00+02:00",
   "channel": "WhatsApp",
   "attempt": 1,
-  "note": "Owner asked in WhatsApp at 20:56 to send the Telegram report now; this delivery covers today's 21:00 report, so no separate 21:00 send"
+  "note": "Verification send after EGX_CLOSES_TOKEN replaced and Dec 1 closes file pushed; approved by owner Dec 1 21:54 via Main"
 }
