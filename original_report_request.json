@@ -1,9 +1,9 @@
 {
-  "request": "owner-manual-2026-12-01T22:12-Cairo",
+  "request": "owner-manual-2026-12-02T10:45-Cairo",
   "source": "Yahoo Finance + EGX closes",
-  "baseline": "6fdc840382a93e9bd26a13268105d42fa12ccde0",
-  "requested_at": "2026-12-01T22:12:00+02:00",
+  "baseline": "f48d6c10ef871fb8abb2c02b804c345aa631b2da",
+  "requested_at": "2026-12-02T10:45:00+02:00",
   "channel": "WhatsApp",
   "attempt": 1,
-  "note": "Verification send after portfolio price-only fallback for KORA/GTWL; owner approved the code change Dec 1 22:09 via Main"
+  "note": "Manual send for the missed 10:30 slot (Dec 2 Cairo)"
 }
