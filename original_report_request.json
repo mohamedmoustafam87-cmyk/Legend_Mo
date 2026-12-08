@@ -1,9 +1,9 @@
 {
-  "request": "owner-manual-2026-12-08T12:45-Cairo",
+  "request": "owner-manual-2026-12-08T14:45-Cairo",
   "source": "Yahoo Finance + EGX closes",
-  "baseline": "13c9ad1",
-  "requested_at": "2026-12-08T12:45:00+02:00",
+  "baseline": "361a173",
+  "requested_at": "2026-12-08T14:45:00+02:00",
   "channel": "WhatsApp",
   "attempt": 1,
-  "note": "Manual send for the missed Manual send for the missed Manual send for the missed Manual send for the missed 12:30 slot (Dec 8 Cairo)"
+  "note": "Manual send for the missed Manual send for the missed Manual send for the missed Manual send for the missed 14:30 slot (Dec 8 Cairo)"
 }
