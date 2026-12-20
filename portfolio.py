@@ -9,11 +9,11 @@ MY_PORTFOLIO = {
     "KORA": {"shares": 1430, "buy_price": 6.70},
     "GTWL": {"shares": 124, "buy_price": 197.859},
     "MILS": {"shares": 44, "buy_price": 207.65},
-    "ACGC": {"shares": 700, "buy_price": 14.785},
+    "ACGC": {"shares": 750, "buy_price": 13.97164},
     "SPMD": {"shares": 10000, "buy_price": 0.52},
     "MASR": {"shares": 1104, "buy_price": 8.28},
     "SIPC": {"shares": 614, "buy_price": 6.51},
-    "ETEL": {"shares": 79, "buy_price": 141.133},
+    "ETEL": {"shares": 1, "buy_price": 141.1338},
     "ALCN": {"shares": 145, "buy_price": 35.133},
     "EXPA": {"shares": 264, "buy_price": 15.849},
 }
