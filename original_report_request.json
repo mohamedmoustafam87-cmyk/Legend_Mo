@@ -1,9 +1,9 @@
 {
-  "request": "owner-manual-2026-12-20T15:07-Cairo",
+  "request": "owner-manual-2026-12-20T15:50-Cairo",
   "source": "Yahoo Finance + EGX closes",
-  "baseline": "29d440d",
-  "requested_at": "2026-12-20T15:07:00+02:00",
+  "baseline": "61e5908",
+  "requested_at": "2026-12-20T15:50:00+02:00",
   "channel": "WhatsApp",
   "attempt": 1,
-  "note": "Manual send for the missed Manual send for the missed Manual send for the missed Manual send for the missed Manual send for the missed Manual send for the missed Manual send for the missed Manual send for the missed Manual send for the missed Manual send for the missed Manual send for the missed Manual send for the missed 15:00 slot (Dec 20 Cairo)"
+  "note": "One-off send at owner request after the portfolio update (ACGC 750 @ 13.97164, ETEL 1 @ 141.1338)"
 }
