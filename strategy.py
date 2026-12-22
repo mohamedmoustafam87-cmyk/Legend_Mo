@@ -249,6 +249,10 @@ def evaluate_stock_strategy(df, ticker_symbol, min_score=MIN_SCORE_THRESHOLD):
 
         reasons = []
 
+        # أسباب غائبة (عرض فقط): نفس شروط النقاط لكن للحالة اللي ماخدتش نقاط.
+        # مجموع نقاط المؤيدة + الغائبة = 80 (score_max) بدون أي تغيير في الحساب.
+        missing_reasons = []
+
         if close_price > ma200:
 
             score += 10
@@ -256,6 +260,12 @@ def evaluate_stock_strategy(df, ticker_symbol, min_score=MIN_SCORE_THRESHOLD):
 
             reasons.append(
                 "✅ السعر أعلى من متوسط 200 يوم"
+            )
+
+        else:
+
+            missing_reasons.append(
+                f"❌ السعر تحت متوسط 200 يوم ({ma200:.2f}) — 10 نقاط غائبة"
             )
 
         if ma200_slope > 0:
@@ -267,6 +277,12 @@ def evaluate_stock_strategy(df, ticker_symbol, min_score=MIN_SCORE_THRESHOLD):
                 f"📈 MA200 صاعد ({ma200_slope:+.1f}%)"
             )
 
+        else:
+
+            missing_reasons.append(
+                f"❌ MA200 هابط أو مسطح ({ma200_slope:+.1f}%) — 5 نقاط غائبة"
+            )
+
         if ema20 > ema50:
 
             score += 10
@@ -276,6 +292,12 @@ def evaluate_stock_strategy(df, ticker_symbol, min_score=MIN_SCORE_THRESHOLD):
                 "📈 EMA20 أعلى من EMA50"
             )
 
+        else:
+
+            missing_reasons.append(
+                f"❌ EMA20 تحت EMA50 ({ema20:.2f} < {ema50:.2f}) — 10 نقاط غائبة"
+            )
+
         if ema50_slope > 0:
 
             score += 5
@@ -283,6 +305,12 @@ def evaluate_stock_strategy(df, ticker_symbol, min_score=MIN_SCORE_THRESHOLD):
 
             reasons.append(
                 f"📈 EMA50 صاعد ({ema50_slope:+.1f}%)"
+            )
+
+        else:
+
+            missing_reasons.append(
+                f"❌ EMA50 هابط أو مسطح ({ema50_slope:+.1f}%) — 5 نقاط غائبة"
             )
 
         if (
@@ -306,6 +334,16 @@ def evaluate_stock_strategy(df, ticker_symbol, min_score=MIN_SCORE_THRESHOLD):
                 f"📊 قوة اتجاه مقبولة (ADX: {adx:.1f})"
             )
 
+            missing_reasons.append(
+                f"⚠️ الاتجاه مش متزايد (ADX: {adx:.1f}) — 5 نقاط غائبة"
+            )
+
+        else:
+
+            missing_reasons.append(
+                f"❌ اتجاه ضعيف (ADX: {adx:.1f} أقل من 20) — 10 نقاط غائبة"
+            )
+
         if 50 <= rsi <= 65:
 
             score += 10
@@ -324,6 +362,10 @@ def evaluate_stock_strategy(df, ticker_symbol, min_score=MIN_SCORE_THRESHOLD):
                 f"⚠️ RSI ضعيف نسبيًا ({rsi:.1f})"
             )
 
+            missing_reasons.append(
+                f"⚠️ RSI تحت نطاق الزخم 50-65 ({rsi:.1f}) — 5 نقاط غائبة"
+            )
+
         elif rsi < 40:
 
             score += 5
@@ -331,6 +373,16 @@ def evaluate_stock_strategy(df, ticker_symbol, min_score=MIN_SCORE_THRESHOLD):
 
             reasons.append(
                 f"⚠️ RSI في مناطق التجميع ({rsi:.1f})"
+            )
+
+            missing_reasons.append(
+                f"⚠️ RSI في مناطق التجميع مش زخم صاعد ({rsi:.1f}) — 5 نقاط غائبة"
+            )
+
+        else:
+
+            missing_reasons.append(
+                f"❌ RSI خارج نطاق الزخم ({rsi:.1f}) — 10 نقاط غائبة"
             )
 
         if bullish_macd_cross:
@@ -351,6 +403,16 @@ def evaluate_stock_strategy(df, ticker_symbol, min_score=MIN_SCORE_THRESHOLD):
                 "📈 MACD إيجابي"
             )
 
+            missing_reasons.append(
+                "⚠️ MACD إيجابي بدون تقاطع صاعد — 5 نقاط غائبة"
+            )
+
+        else:
+
+            missing_reasons.append(
+                "❌ MACD سلبي — مفيش تقاطع صاعد (10 نقاط غائبة)"
+            )
+
         if volume_ratio >= 1.5:
 
             score += 10
@@ -369,6 +431,16 @@ def evaluate_stock_strategy(df, ticker_symbol, min_score=MIN_SCORE_THRESHOLD):
                 f"📊 حجم تداول جيد ({volume_ratio:.1f}x المتوسط)"
             )
 
+            missing_reasons.append(
+                f"⚠️ الحجم {volume_ratio:.1f}x المتوسط، مش فوق 1.5x — 5 نقاط غائبة"
+            )
+
+        else:
+
+            missing_reasons.append(
+                f"❌ حجم تداول ضعيف ({volume_ratio:.1f}x المتوسط) — 10 نقاط غائبة"
+            )
+
         if breakout:
 
             score += 5
@@ -376,6 +448,12 @@ def evaluate_stock_strategy(df, ticker_symbol, min_score=MIN_SCORE_THRESHOLD):
 
             reasons.append(
                 "🎯 السعر اخترق مقاومة الـ20 جلسة"
+            )
+
+        else:
+
+            missing_reasons.append(
+                f"❌ السعر لم يخترق مقاومة الـ20 جلسة ({resistance:.2f}) — 5 نقاط غائبة"
             )
 
         if candle_reasons:
@@ -391,6 +469,12 @@ def evaluate_stock_strategy(df, ticker_symbol, min_score=MIN_SCORE_THRESHOLD):
 
             reasons.extend(
                 candle_reasons
+            )
+
+        else:
+
+            missing_reasons.append(
+                "❌ مفيش شموع تأكيد إيجابية — 5 نقاط غائبة"
             )
 
         score = min(
@@ -719,6 +803,7 @@ def evaluate_stock_strategy(df, ticker_symbol, min_score=MIN_SCORE_THRESHOLD):
             "rr1": risk["rr1"],
             "rr2": risk["rr2"],
             "reasons": reasons,
+            "missing_reasons": missing_reasons,
             "exit_strategy": exit_strategy_text
         }
 
