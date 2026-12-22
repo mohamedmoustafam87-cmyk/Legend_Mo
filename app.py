@@ -768,6 +768,7 @@ def load_analysis(symbol, mubasher_prices, context):
             "rec": "التحليل غير متاح",
             "setups": [],
             "reasons": ["تعذّر توليد تحليل حقيقي لهذا السهم حالياً (بيانات غير كافية أو غير صالحة)."],
+            "missing_reasons": [],
             "unavailable": True,
         }
 
@@ -1243,13 +1244,88 @@ with level2:
 # ============================================================
 
 reasons = analysis.get("reasons", [])
+missing_reasons = analysis.get("missing_reasons")
 if reasons:
     st.markdown("## أسباب الإشارة")
-    for reason in reasons:
-        st.markdown(
-            f"""
+
+    if missing_reasons is None:
+        # نسخة الاستراتيجية لا ترسل الأسباب الغائبة بعد - نعرض القائمة القديمة كما هي
+        for reason in reasons:
+            st.markdown(
+                f"""
 <div class="signal-box" style="margin-bottom:8px;">
     <span style="color:#DCE1E6; font-size:12px;">• {reason}</span>
+</div>
+""",
+                unsafe_allow_html=True,
+            )
+    else:
+        score_max_value = safe_float(analysis.get("score_max"), 0) or 80
+        supported_points = clamp(safe_float(analysis.get("score"), 0), 0, score_max_value)
+        absent_points = max(score_max_value - supported_points, 0)
+
+        st.markdown(
+            f"""
+<div class="lm-card">
+    <div class="label">ميزان أسباب الإشارة</div>
+    <div style="display:flex; gap:10px; margin-top:12px; direction:rtl;">
+        <div style="flex:1; background:#0B0E11; border:1px solid #1B2026; border-right:3px solid #00E676; border-radius:12px; padding:12px; box-sizing:border-box;">
+            <div class="label">الأسباب المؤيدة</div>
+            <div class="metric-value green" style="font-size:24px;">{supported_points:.0f}</div>
+            <div class="metric-sub">من {score_max_value:.0f} نقطة</div>
+        </div>
+        <div style="flex:1; background:#0B0E11; border:1px solid #1B2026; border-right:3px solid #FF4D5A; border-radius:12px; padding:12px; box-sizing:border-box;">
+            <div class="label">الأسباب الغائبة</div>
+            <div class="metric-value red" style="font-size:24px;">{absent_points:.0f}</div>
+            <div class="metric-sub">من {score_max_value:.0f} نقطة</div>
+        </div>
+    </div>
+</div>
+""",
+            unsafe_allow_html=True,
+        )
+
+        st.caption(
+            f"كل عنصر في التقييم بيظهر في واحد من الجروبين: المؤيدة {supported_points:.0f} + الغائبة {absent_points:.0f} = {score_max_value:.0f} نقطة"
+        )
+
+        support_rows = "".join(
+            f"""
+<div class="signal-box" style="margin-bottom:8px; padding:10px 12px; border-right:3px solid #00E676;">
+    <span style="color:#DCE1E6; font-size:12px;">• {reason}</span>
+</div>
+"""
+            for reason in reasons
+        ) or """
+<div class="signal-box">
+    <span style="color:#8A929C; font-size:12px;">مفيش أي سبب مؤيد على آخر إغلاق.</span>
+</div>
+"""
+
+        absent_rows = "".join(
+            f"""
+<div class="signal-box" style="margin-bottom:8px; padding:10px 12px; border-right:3px solid #FF4D5A;">
+    <span style="color:#DCE1E6; font-size:12px;">• {reason}</span>
+</div>
+"""
+            for reason in missing_reasons
+        ) or """
+<div class="signal-box">
+    <span style="color:#8A929C; font-size:12px;">كل عناصر التقييم مؤيدة.</span>
+</div>
+"""
+
+        st.markdown(
+            f"""
+<div class="lm-card">
+    <div class="label">الأسباب المؤيدة ({supported_points:.0f} نقطة)</div>
+    <div class="metric-sub" style="margin-bottom:10px;">اللي السهم أخد عليها نقاط في التقييم</div>
+    {support_rows}
+</div>
+<div class="lm-card">
+    <div class="label">الأسباب الغائبة ({absent_points:.0f} نقطة)</div>
+    <div class="metric-sub" style="margin-bottom:10px;">❌ عنصر غائب بالكامل &nbsp;•&nbsp; ⚠️ عنصر ناقص جزئياً</div>
+    {absent_rows}
 </div>
 """,
             unsafe_allow_html=True,
