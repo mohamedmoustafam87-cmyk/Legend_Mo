@@ -6,7 +6,7 @@ from indicators import calculate_indicators
 MY_PORTFOLIO = {
     "EGAL": {"shares": 16, "buy_price": 295.30},
     "NIPH": {"shares": 75, "buy_price": 344.14},
-    "KORA": {"shares": 1430, "buy_price": 6.70},
+    "KORA": {"shares": 2983, "buy_price": 3.62},
     "GTWL": {"shares": 352, "buy_price": 69.27},
     "MILS": {"shares": 44, "buy_price": 207.65},
     "ACGC": {"shares": 750, "buy_price": 13.97164},
